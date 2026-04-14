@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Successful</title>
+    <link rel="stylesheet" href="success.css">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+    <div class="success-card">
+
+        <div class="success-header">
+            <div class="check-icon">✔</div>
+            <h1>Order Successful</h1>
+            <p>Thank you for your order. Please confirm to continue.</p>
+        </div>
+
+        <div class="order-details">
+            <div><span>Name</span><strong id="s-name"></strong></div>
+            <div><span>Email</span><strong id="s-email"></strong></div>
+            <div><span>Phone</span><strong id="s-phone"></strong></div>
+            <div><span>Address</span><strong id="s-address"></strong></div>
+            <div><span>City</span><strong id="s-city"></strong></div>
+            <div><span>Postal Code</span><strong id="s-postal"></strong></div>
+            <div><span>Payment</span><strong id="s-payment"></strong></div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn confirm" onclick="confirmOrder()">
+                Confirm Order
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Security Check
+let data = JSON.parse(localStorage.getItem("orderData"));
+
+// If no data, redirect to home page
+if (!data) {
+    window.location.href = "index.html";
+}
+
+// Show Data
+document.getElementById("s-name").innerText = data.name || "N/A";
+document.getElementById("s-email").innerText = data.email || "N/A";
+document.getElementById("s-phone").innerText = data.phone || "N/A";
+document.getElementById("s-address").innerText = data.address || "N/A";
+document.getElementById("s-city").innerText = data.city || "N/A";
+document.getElementById("s-postal").innerText = data.postal || "N/A";
+document.getElementById("s-payment").innerText = data.payment || "N/A";
+
+// Confirm Order
+function confirmOrder() {
+    alert("Your order has been confirmed successfully!");
+
+    // Save order for recent orders
+    localStorage.setItem("recentOrder", JSON.stringify(data));
+
+    // Remove checkout data
+    localStorage.removeItem("orderData");
+
+    // Redirect to home page
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
